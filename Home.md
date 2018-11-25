@@ -10,10 +10,12 @@ When user selects the PV area and the PV annual hourly profile is created, a lis
 So to show the list in the dropdown list you should find this When user selects a tariff, a new json file is saved with just this tariff) some of the items of this tariffs should be shown to the user and user should be able to edit them. These items are `Name`, `Discount (%)`, `FiT` (Solar Feed-in tariff), `Daily` and `Energy` (`Energy` in `Flat_rate` has one `Value`, but in `TOU` (Time of use), it has three values, `Peak`, `off peak`, `shoulder`). So first the type of selected tariff should be checked (stored in key:`type`) and then the appropriate panel should be shown (flat rate or ToU). When user select a tariff (and optionally change the parameters) a new json file should be created which only has one tariff (which is a subset of original full list of tariffs got from API, with potential changes to some parameters). This tariff json file together with the net load profile are the inputs for `bill_calculator.py`. The python file can be found here and the full description of the tariff file can be found here.
 
 Load estimation:
-When user selects the PV area and PV profile is generated, by default the average load profile is considered for the user. But user has the option to provide more information to get a better estimation (with a button to expand field, something like: Provide more info to get a better estimation of your saving). so the user may or may not provide the information. These information are (inspired by Energymadeeasy.gov.au):
+When user selects the PV area and PV profile is generated, by default the average load profile is considered for the user. But user has the option to provide more information to get a better estimation (with a button to expand field, something like: Provide more info to get a better estimation of your saving). So the user may or may not provide the information. First ask the user if they have and want to upload their historical load profile:
+
+And then the following questions should be asked (inspired by Energymadeeasy.gov.au):
 
 1. Family size (options: '1', '2-3', '4+')
-2. Do you have poolpump ('yes', 'no')
+2. Do you have pool ('yes', 'no')
 3. Do you have controlled load ('yes', 'no')
 4. Do you have air conditioner ('yes', 'no')
 5. Dwelling type ('house', 'unit')
@@ -26,8 +28,11 @@ When user selects the PV area and PV profile is generated, by default the averag
 12.1. If said ToU in Q9: get the input for peak, offpeak , and shoulder (if any)
 12.2. If said Flat rate in Q9: get the inputs for total usage (kWh)
 
+The load profile is stored in a csv file and further processing will be made on it using `user_load_profile_process.py` to ensure the quality is enough.  All other inputs from user is stored in a `json` file which will be then used as an input for `Load_profile_estimator.py`. An example of the json file called (`user_inputs.json`) for a user is as follow:
+`{'load_profile_provided':'yes', 'family_size': '2', 'pool': 'yes', 'ctrl_load': 'yes', 'AC', 'yes', 'dwell': 'house', 'smart_meter': 'yes', 'previous_usage': {'total': '','peak' : '100', 'offpeak': '100', 'shoulder': '100', 'start_date': '2018-02-01', 'end_date': '2018-05-01'}} `
 
- 
+When user is happy with the information and hit `apply` or whatever the `load_profile_estimator` runs and estimate the load profile for this user. Then the function `saving_estimator.py` should be called. This function first runs the `bill_calculator` using the estimated load profile
+
  
 
 
