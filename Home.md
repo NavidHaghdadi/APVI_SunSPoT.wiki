@@ -28,11 +28,11 @@ And then the following questions should be asked (inspired by Energymadeeasy.gov
 12.1. If said ToU in Q9: get the input for peak, offpeak , and shoulder (if any)
 12.2. If said Flat rate in Q9: get the inputs for total usage (kWh)
 
-The load profile is stored in a csv file and further processing will be made on it using `user_load_profile_process.py` to ensure the quality is enough.  All other inputs from user is stored in a `json` file which will be then used as an input for `Load_profile_estimator.py`. An example of the json file called (`user_inputs.json`) for a user is as follow:
+These questions are not finalised yet and could be changed, but the format will similar. We may want you to get another input from user and store it in the json file and we will update the `load_profile_estimator` function later. Currently this function is not ready and the provided function returns a similar load profile for any input. 
+The load profile is stored in a csv file and further processing will be made on it using `user_input_load_profile_process.py` to ensure the quality is met.  All other inputs from user is stored in a `json` file which will be then used as an input for `Load_profile_estimator.py`. An example of the json file called (`user_inputs.json`) for a user is as follow:
 `{'load_profile_provided':'yes', 'family_size': '2', 'pool': 'yes', 'controlled_load': 'yes', 'AC', 'yes', 'dwell': 'house', 'smart_meter': 'yes', 'previous_usage': {'total': '','peak' : '100', 'offpeak': '100', 'shoulder': '100', 'start_date': '2018-02-01', 'end_date': '2018-05-01'}} `
 
 When user is happy with the information and hit `apply` or whatever the `load_profile_estimator` runs and estimate the load profile for this user. Then the function `saving_estimator.py` should be called. This function first runs the `bill_calculator` using the `estimated_load_profile` and then combine the load profile and PV profile to create the `net_load_profile`, and apply the `bill_calculator` again to estimate the new bill. The output of this function is the saving of the customer and any possible other insights (such as the percentage of self consumption, different components of bill, etc). 
-
  
 
 
