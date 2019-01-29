@@ -1,10 +1,11 @@
 ### Files:
-- `bill_calculator.py`
-**inputs**: load profile and tariff , **output**: annual bill information (including components, etc)
 
 - `load_profile_estimator.py` **inputs**: load profile (optional), demographic and previous usage (all in a single json file) as described later **output**:  load profile for either a “typical year” or for a "particular year". 
 
-- `saving_estimator.py` **inputs**: estimated load profile, PV profile and tariff, **output** the saving and other numbers for the graphs. 
+- `saving_estimator.py` **inputs**: estimated load profile, PV profile and tariff, **output** the saving and other numbers for the graphs. Inside this, we have:
+ - `bill_calculator.py`
+**inputs**: load profile and tariff , **output**: annual bill information (including components, etc)
+
 
 ## Workflow of the SunSPoT:
 When user selects the PV area and the PV annual hourly profile is created, a list of tariffs is shown in the dropdown list. To populate the list, get the list of tariffs from the API ([http://api.ceem.org.au/Elec-Tariffs/Retail](http://api.ceem.org.au/Elec-Tariffs/Retail)). NB: we have put the API on the free version of the heroku server which sleeps when no one uses it and could takes 15s to wake up. But we will change it to the paid version to increase the speed). We will also add more tariffs later to this list. 
@@ -44,7 +45,7 @@ When user selects the PV area and PV profile is generated, by default the averag
 The load profile is stored in a csv file and further processing will be made on it using `user_input_load_profile_process.py` to ensure the quality has been met.  All other inputs from user is stored in a json file which will be then used as an input for `Load_profile_estimator.py`. An example of the json file called (`user_inputs.json`) for a user is as follow:
 `{'postcode': 2033, load_profile_provided':'yes', 'family_size': '2', 'pool': 'yes', 'controlled_load': 'yes', 'AC', 'yes', 'dwell': 'house', 'smart_meter': 'yes', 'previous_usage': {'total': '','peak' : '100', 'offpeak': '100', 'shoulder': '100', 'start_date': '2018-02-01', 'end_date': '2018-05-01'}} `
 
-When user is happy with the information and hit `apply`, the `load_profile_estimator` runs and estimates the load profile for this user. Then the function `saving_estimator.py` should be called.
+When user is happy with the information and hit `apply`, the `saving_estimator` runs which first estimates the load profile for this user and then the function `bill_calculator.py` is called to calculate the bill.
 
 ### Saving Estimator: 
 
