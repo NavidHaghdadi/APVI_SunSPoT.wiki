@@ -23,8 +23,19 @@ This tariff json file (or object) together with the load profile are the inputs 
 ### Load estimation:
 When user selects the PV area and PV profile is generated, by default the average load profile is considered for the user. But user has the option to provide more information to get a better estimation (with a button to expand field, something like: Provide more info to get a better estimation of your saving). So the user may or may not provide the information. 
 
-- First ask the user if they have and want to upload their historical load profile:
+- First ask the user if they have and want to upload their historical load profile. We should provide a text and guide on how to get the historical load profile. It seems there is a requirement for retailer to provide meter data in specified format upon request from a customer:
+Website: 
+https://www.aemo.com.au/Stakeholder-Consultation/Consultations/Metering-Data-Provision-Procedures
+PDF:
+https://www.aemo.com.au/media/Files/Electricity/Consultations/2015/MDPP%20Final%20Clean.pdf
 
+The actual format is given in another document:
+Website:
+https://www.aemo.com.au/Stakeholder-Consultation/Consultations/Meter-Data-File-Format-Specification-NEM12-and-NEM13
+PDF:
+https://www.aemo.com.au/media/Files/Other/consultations/nem/Meter%20Data%20File%20Format%20Specification%20NEM12_NEM13/MDFF_Specification_NEM12_NEM13_Final_v102_clean.pdf
+
+We'll provide more info and guidance to the user on how to get the load profile and then ask them to upload the load profile to the website. We should ask them if they are happy for us to use their load profile and possible demographic information to enhance our load profile estimation. 
 - And then the following questions should be asked (inspired by Energymadeeasy.gov.au and SGSC dataset):
 
 1. Family size (options: '1', '2-3', '4+')
@@ -42,8 +53,9 @@ When user selects the PV area and PV profile is generated, by default the averag
 12.2. If said Flat rate in Q9: get the inputs for total usage (kWh)
 
 **These questions are not finalised yet and could be changed**, but the format will be similar, i.e. we may want you to get more inputs from user and store it in the json file and we will update the `load_profile_estimator` function later. Currently this function is not ready and only a sample function is provided which returns a same load profile for any input. 
-The load profile is stored in a csv file and further processing will be made on it using `user_input_load_profile_process.py` to ensure the quality has been met.  All other inputs from user is stored in a json file which will be then used as an input for `Load_profile_estimator.py`. An example of the json file called (`user_inputs.json`) for a user is as follow:
-`{'postcode': 2033, load_profile_provided':'yes', 'family_size': '2', 'pool': 'yes', 'controlled_load': 'yes', 'AC', 'yes', 'dwell': 'house', 'smart_meter': 'yes', 'previous_usage': {'total': '','peak' : '100', 'offpeak': '100', 'shoulder': '100', 'start_date': '2018-02-01', 'end_date': '2018-05-01'}} `
+The load profile is stored in a csv file and further processing will be made on it using `user_input_load_profile_process.py` to ensure the quality has been met.  All other inputs from user is stored in a json file which will be then used as an input for `Load_profile_estimator.py`. `previous_usage` could have zero or multiple bills. There will be a button to add another billing period. 
+An example of the json file called (`user_inputs.json`) for a user is as follow:
+`{'postcode': 2033, load_profile_provided':'yes', 'family_size': '2', 'pool': 'yes', 'controlled_load': 'yes', 'AC', 'yes', 'dwell': 'house', 'smart_meter': 'yes', 'previous_usage': {'bill1': {'total': '','peak' : '100', 'offpeak': '100', 'shoulder': '100', 'start_date': '2018-02-01', 'end_date': '2018-05-01'},'bill2': {'total': '','peak' : '80', 'offpeak': '70', 'shoulder': '30', 'start_date': '2018-01-01', 'end_date': '2018-01-31'}}} `
 
 When user is happy with the information and hit `apply`, the `saving_estimator` runs which first estimates the load profile for this user and then the function `bill_calculator.py` is called to calculate the bill.
 
