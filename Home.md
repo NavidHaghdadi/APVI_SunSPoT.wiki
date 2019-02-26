@@ -1,6 +1,6 @@
 ### Files:
 
-- `load_profile_estimator.py` **inputs**: load profile (optional), demographic and previous usage (all in a single json file) as described later **output**:  load profile for either a “typical year” or for a "particular year". 
+- `load_profile_estimator.py` **inputs**: load profile (optional), demographic and previous usage (all in a single json file) as described later **output**:  load profile for a “typical year”. 
 
 - `saving_estimator.py` **inputs**: estimated load profile, PV profile and tariff, **output** the saving and other numbers for the graphs. Inside this, we have:
  - `bill_calculator.py`
@@ -21,7 +21,7 @@ When user selects a tariff, a new json file is saved with just this tariff. Some
 This tariff json file (or object) together with the load profile are the inputs for `bill_calculator.py`.
 
 ### Load estimation:
-When user selects the PV area and PV profile is generated, by default the average load profile is considered for the user. But user has the option to provide more information to get a better estimation (with a button to expand field, something like: Provide more info to get a better estimation of your saving). So the user may or may not provide the information. 
+When user selects the PV area and PV profile is generated, by default the average load profile (the load profile for a typical user with the most popular demographic info, i.e. default values) is considered for the user. But user has the option to provide more information to get a better estimation (with a button to expand field, something like: Provide more info to get a better estimation of your saving). So the user may or may not provide the information. 
 
 - First ask the user if they have and want to upload their historical load profile. We should provide a text and guide on how to get the historical load profile. It seems there is a requirement for retailer to provide meter data in specified format upon request from a customer:
 Website: 
@@ -35,7 +35,7 @@ https://www.aemo.com.au/Stakeholder-Consultation/Consultations/Meter-Data-File-F
 PDF:
 https://www.aemo.com.au/media/Files/Other/consultations/nem/Meter%20Data%20File%20Format%20Specification%20NEM12_NEM13/MDFF_Specification_NEM12_NEM13_Final_v102_clean.pdf
 
-We'll provide more info and guidance to the user on how to get the load profile and then ask them to upload the load profile to the website. We should ask them if they are happy for us to use their load profile and possible demographic information to enhance our load profile estimation. 
+**We'll provide more info and guidance to the user on how to get the load profile** and then ask them to upload the load profile to the website. We should ask them if they are happy for us to use their load profile and possible demographic information to enhance our load profile estimation. 
 - And then the following questions should be asked (inspired by Energymadeeasy.gov.au and SGSC dataset):
 
 1. Family size (options: '1', '2-3', '4+')
